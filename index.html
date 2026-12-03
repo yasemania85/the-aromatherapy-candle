@@ -37,28 +37,79 @@ Aromaterapi mumu, iç dünyanızı dengeleyip daha huzurlu hissetmeniz ve yaşam
 </div>
 <footer><div class="wrap"><strong>The Aromatherapy Candle</strong><p>Vegan soya mumu • Bambu fitil</p><p>Instagram: <a href="https://www.instagram.com/thearomatherapycandle/" target="_blank" rel="noopener">@thearomatherapycandle</a>　|　WhatsApp: <a href="https://wa.me/905353926979">0535 392 69 79</a></p></div></footer>
 <script>
-const productDetails={\n'Ananas':{description:'Bu ürünün açıklaması eklenecek.',image:'',glyph:'❋'},\n'Çikolata':{description:'Bu ürünün açıklaması eklenecek.',image:'',glyph:'☕'},\n'Çilek':{description:'Bu ürünün açıklaması eklenecek.',image:'',glyph:'♥'},\n'Kahve':{description:'%100 vegan soya mumu.\nBambu fitil, %100 saf esans ve uçucu yağlarla zenginleştirilmiştir.\nKahve çekirdekleriyle dekore edilmiş uzun ömürlü mumunuzla, kahvenin verdiği muhteşem koku eşliğinde bu deneyimi siz de yaşayın.\n\nAromatherapy mumu; verdiği enerjiyle iç dünyanızı dengelemek, daha huzurlu olmanızı ve yaşam kalitenizi artırmak için üretilmiştir.\n\nDoğa dostudur.',image:'',glyph:'✿'},\n'Lavanta':{description:'Bu ürünün açıklaması eklenecek.',image:'',glyph:'❀'},\n'Limon':{description:'Bu ürünün açıklaması eklenecek.',image:'',glyph:'✧'},\n'Papatya':{description:'Bu ürünün açıklaması eklenecek.',image:'',glyph:'❁'},\n'Okyanus':{description:'Bu ürünün açıklaması eklenecek.',image:'',glyph:'≈'},\n'Vanilya':{description:'Bu ürünün açıklaması eklenecek.',image:'',glyph:'✦'}\n};\nconst overlay=document.getElementById('product-detail');const detailTitle=document.getElementById('detail-title');const detailDescription=document.getElementById('detail-description');const detailPhoto=document.getElementById('detail-photo');const detailWhatsapp=document.getElementById('detail-whatsapp');function openProduct(name){const item=productDetails[name];if(!item)return;detailTitle.textContent=name;detailDescription.textContent=item.description;detailPhoto.innerHTML=item.image?'<img src="'+item.image+'" alt="'+name+' aromalı mum">':item.glyph;detailWhatsapp.href='https://wa.me/905353926979?text='+encodeURIComponent('Merhaba, '+name+' aromalı mum hakkında bilgi almak istiyorum.');overlay.classList.add('open');document.body.style.overflow='hidden';}function closeProduct(){overlay.classList.remove('open');document.body.style.overflow='';}document.querySelectorAll('.product[data-product]').forEach(card=>{card.addEventListener('click',()=>openProduct(card.dataset.product));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProduct(card.dataset.product);}});});document.querySelector('.detail-close').addEventListener('click',closeProduct);overlay.addEventListener('click',e=>{if(e.target===overlay)closeProduct();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProduct();});\ndocument.getElementById('request').addEventListener('submit',function(e){e.preventDefault();const d=new FormData(this);let m='THE AROMATHERAPY CANDLE - TOPLU SIPARIS TALEBI%0A';for(const [k,v] of d.entries())m+=encodeURIComponent(k+': '+v+'%0A');window.open('https://wa.me/905353926979?text='+m,'_blank');});
+const productDetails = {
+  'Ananas': { description: 'Bu ürünün açıklaması eklenecek.', image: '', glyph: '❋' },
+  'Çikolata': { description: 'Bu ürünün açıklaması eklenecek.', image: '', glyph: '☕' },
+  'Çilek': { description: 'Bu ürünün açıklaması eklenecek.', image: '', glyph: '♥' },
+  'Kahve': {
+    description: '%100 vegan soya mumu.\\nBambu fitil, %100 saf esans ve uçucu yağlarla zenginleştirilmiştir.\\nKahve çekirdekleriyle dekore edilmiş uzun ömürlü mumunuzla, kahvenin verdiği muhteşem koku eşliğinde bu deneyimi siz de yaşayın.\\n\\nAromatherapy mumu; verdiği enerjiyle iç dünyanızı dengelemek, daha huzurlu olmanızı ve yaşam kalitenizi artırmak için üretilmiştir.\\n\\nDoğa dostudur.',
+    image: 'images/kahve.webp',
+    glyph: '✿'
+  },
+  'Lavanta': { description: 'Bu ürünün açıklaması eklenecek.', image: '', glyph: '❀' },
+  'Limon': { description: 'Bu ürünün açıklaması eklenecek.', image: '', glyph: '✧' },
+  'Papatya': { description: 'Bu ürünün açıklaması eklenecek.', image: '', glyph: '❁' },
+  'Okyanus': { description: 'Bu ürünün açıklaması eklenecek.', image: '', glyph: '≈' },
+  'Vanilya': { description: 'Bu ürünün açıklaması eklenecek.', image: '', glyph: '✦' }
+};
 
-const productModal=document.getElementById('product-modal');
-const closeProductModal=()=>{productModal.style.display='none';};
-document.querySelectorAll('[data-product]').forEach(card=>{
- const open=()=>{
-  const isCoffee=card.dataset.product==='Kahve';
-  productModal.style.display='flex';
-  document.getElementById('product-modal-title').textContent=card.dataset.product+' Aromalı Mum';
-  document.getElementById('product-modal-description').textContent=isCoffee
-   ? '%100 vegan soya mumu, bambu fitil ve %100 saf esans ile hazırlanmıştır. Uçucu yağlarla zenginleştirilmiş, kahve çekirdekleriyle dekore edilmiş uzun ömürlü mumunuz; kahvenin muhteşem kokusu eşliğinde keyifli bir deneyim sunar.\n\nAromaterapi mumu, iç dünyanızı dengeleyip daha huzurlu hissetmeniz ve yaşam kalitenizi artırmanız amacıyla üretilmiştir. Doğa dostudur.'
-   : 'Bu kokunun ürün açıklaması ve fotoğrafı eklendiğinde burada görüntülenecek.';
-  productModal.querySelector('img').style.visibility=isCoffee?'visible':'hidden';
-  document.getElementById('product-modal-whatsapp').style.display=isCoffee?'inline-block':'none';
-  productModal.querySelector('.kicker').textContent=isCoffee?'The Aromatherapy Candle · Ürün detayı':'Ürün detayları hazırlanıyor';
- };
- card.addEventListener('click',open);
- card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+const overlay = document.getElementById('product-detail');
+const detailTitle = document.getElementById('detail-title');
+const detailDescription = document.getElementById('detail-description');
+const detailPhoto = document.getElementById('detail-photo');
+const detailWhatsapp = document.getElementById('detail-whatsapp');
+
+function openProduct(name) {
+  const item = productDetails[name];
+  if (!item || !overlay) return;
+  detailTitle.textContent = name + ' Aromalı Mum';
+  detailDescription.textContent = item.description;
+  detailPhoto.replaceChildren();
+  if (item.image) {
+    const photo = document.createElement('img');
+    photo.src = item.image;
+    photo.alt = name + ' aromalı The Aromatherapy Candle mumu';
+    detailPhoto.appendChild(photo);
+  } else {
+    detailPhoto.textContent = item.glyph;
+  }
+  detailWhatsapp.href = 'https://wa.me/905353926979?text=' + encodeURIComponent('Merhaba, ' + name + ' aromalı mum hakkında bilgi almak istiyorum.');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProduct() {
+  if (!overlay) return;
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.product[data-product]').forEach(card => {
+  card.addEventListener('click', () => openProduct(card.dataset.product));
+  card.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openProduct(card.dataset.product);
+    }
+  });
 });
-document.getElementById('product-modal-close').addEventListener('click',closeProductModal);
-productModal.addEventListener('click',e=>{if(e.target===productModal)closeProductModal();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProductModal();});
 
+document.querySelector('.detail-close')?.addEventListener('click', closeProduct);
+overlay?.addEventListener('click', event => {
+  if (event.target === overlay) closeProduct();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeProduct();
+});
+
+document.getElementById('request')?.addEventListener('submit', function(event) {
+  event.preventDefault();
+  const data = new FormData(this);
+  let message = 'THE AROMATHERAPY CANDLE - TOPLU SIPARIS TALEBI\\n';
+  for (const [key, value] of data.entries()) {
+    message += key + ': ' + value + '\\n';
+  }
+  window.open('https://wa.me/905353926979?text=' + encodeURIComponent(message), '_blank');
+});
 </script>
 </body></html>
